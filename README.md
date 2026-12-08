@@ -1,4 +1,4 @@
-# Conwest Replica Website & Dynamic Admin CMS
+# Conwest Education & Dynamic Admin CMS
 
 A production-ready React + Vite + Tailwind CSS website closely replicating the design system, animations, responsive layout, and 7-page architecture of **conwest.com**, powered by **Firebase Firestore**, **Firebase Authentication**, **Cloudinary**, and **GitHub Pages (GitHub Actions)**.
 
