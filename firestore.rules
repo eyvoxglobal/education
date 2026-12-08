@@ -1,0 +1,70 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        request.auth.token.admin == true ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function validString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    match /admins/{uid} {
+      allow read: if isSignedIn() && request.auth.uid == uid;
+      allow write: if false;
+    }
+
+    match /cms/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /projects/{projectId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /gallery/{itemId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /awards/{awardId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /inquiries/{inquiryId} {
+      allow create: if validString(request.resource.data.firstName, 1, 100)
+                    && validString(request.resource.data.lastName, 1, 100)
+                    && validString(request.resource.data.email, 3, 200)
+                    && validString(request.resource.data.message, 5, 5000);
+      allow read, update, delete: if isAdmin();
+    }
+
+    match /serviceRequests/{requestId} {
+      allow create: if validString(request.resource.data.firstName, 1, 100)
+                    && validString(request.resource.data.email, 3, 200)
+                    && validString(request.resource.data.project, 1, 200)
+                    && validString(request.resource.data.message, 5, 5000);
+      allow read, update, delete: if isAdmin();
+    }
+
+    match /subscribers/{subId} {
+      allow create: if validString(request.resource.data.email, 3, 200);
+      allow read, update, delete: if isAdmin();
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

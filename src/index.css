@@ -1,0 +1,117 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+    color: #1A1A1A;
+    background-color: #FFFFFF;
+  }
+
+  h1, h2, h3, h4 {
+    letter-spacing: -0.025em;
+  }
+}
+
+/* Marquee animation for Awards & Recognition */
+@keyframes conwest-marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-conwest-marquee {
+  display: flex;
+  width: max-content;
+  animation: conwest-marquee 34s linear infinite;
+}
+
+.animate-conwest-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Cinematic slow Ken Burns zoom for hero imagery */
+@keyframes heroKenBurns {
+  0% { transform: scale(1.02); }
+  50% { transform: scale(1.09); }
+  100% { transform: scale(1.02); }
+}
+
+.animate-hero-kenburns {
+  animation: heroKenBurns 26s ease-in-out infinite;
+}
+
+/* Smooth page enter transition */
+@keyframes pageFadeIn {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.page-transition {
+  animation: pageFadeIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Bottom-to-top scroll animations with slightly longer, smoother duration */
+.anim-reveal {
+  opacity: 0;
+  transform: translateY(52px);
+  transition: opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.anim-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.anim-heading {
+  opacity: 0;
+  transform: translateY(44px);
+  transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.anim-heading.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* All image boxes animate cleanly from bottom to top */
+.anim-image-clip {
+  opacity: 0;
+  transform: translateY(64px);
+  transition: opacity 1.25s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 1.25s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.anim-image-clip.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.anim-box {
+  opacity: 0;
+  transform: translateY(58px);
+  transition: opacity 1.2s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 1.2s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.45s ease;
+  will-change: opacity, transform;
+}
+
+.anim-box.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.anim-box:hover {
+  transform: translateY(-6px);
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #F0F2F1; }
+::-webkit-scrollbar-thumb { background: #C4C9C7; border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: #787A79; }
